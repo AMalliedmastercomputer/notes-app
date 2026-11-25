@@ -1,12 +1,23 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { SavedNote } from '../models/saved-note';
+import { NoteService } from '../services/note.service';
 import { Tab1Page } from './tab1.page';
 
 describe('Tab1Page', () => {
   let component: Tab1Page;
   let fixture: ComponentFixture<Tab1Page>;
 
+  const addMock = vi.fn();
+
   beforeEach(() => {
+    addMock.mockReset();
+    addMock.mockResolvedValue(undefined);
+
+    TestBed.configureTestingModule({
+      providers: [{ provide: NoteService, useValue: { add: addMock } }],
+    });
+
     fixture = TestBed.createComponent(Tab1Page);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -16,30 +27,18 @@ describe('Tab1Page', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should start with an empty note', () => {
-    expect(component.noteTitle).toBe('');
-    expect(component.noteText).toBe('');
-    expect(component.important).toBe(false);
-  });
+  it('should pass the saved note to the service', async () => {
+    const note: SavedNote = {
+      id: 'first',
+      title: 'První',
+      text: 'První text',
+      important: true,
+      createdAt: '2026-09-17T08:00:00.000Z',
+    };
 
-  it('should clear the whole note', () => {
-    component.noteTitle = 'Nákup';
-    component.noteText = 'Mléko, chleba';
-    component.important = true;
+    await component.onSaved(note);
 
-    component.clear();
-
-    expect(component.noteTitle).toBe('');
-    expect(component.noteText).toBe('');
-    expect(component.important).toBe(false);
-  });
-
-  it('should show the character count in the template', () => {
-    component.noteText = 'Ahoj';
-    fixture.detectChanges();
-
-    const counter = fixture.nativeElement.querySelector('.char-count') as HTMLElement;
-
-    expect(counter.textContent?.trim()).toBe('4 / 200');
+    expect(addMock).toHaveBeenCalledTimes(1);
+    expect(addMock).toHaveBeenCalledWith(note);
   });
 });

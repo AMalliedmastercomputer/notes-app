@@ -1,50 +1,19 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import {
-  IonButton,
-  IonCard,
-  IonCardContent,
-  IonCardHeader,
-  IonCardTitle,
-  IonContent,
-  IonHeader,
-  IonInput,
-  IonTextarea,
-  IonTitle,
-  IonToggle,
-  IonToolbar,
-} from '@ionic/angular';
+import { Component, inject } from '@angular/core';
+import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+import { NoteComponent } from '../components/note/note.component';
+import { SavedNote } from '../models/saved-note';
+import { NoteService } from '../services/note.service';
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [
-    FormsModule,
-    IonButton,
-    IonCard,
-    IonCardContent,
-    IonCardHeader,
-    IonCardTitle,
-    IonContent,
-    IonHeader,
-    IonInput,
-    IonTextarea,
-    IonTitle,
-    IonToggle,
-    IonToolbar,
-  ],
+  imports: [NoteComponent, IonContent, IonHeader, IonTitle, IonToolbar],
 })
 export class Tab1Page {
-  readonly maxLength = 200;
+  private readonly noteService = inject(NoteService);
 
-  noteTitle = '';
-  noteText = '';
-  important = false;
-
-  clear(): void {
-    this.noteTitle = '';
-    this.noteText = '';
-    this.important = false;
+  async onSaved(note: SavedNote): Promise<void> {
+    await this.noteService.add(note);
   }
 }

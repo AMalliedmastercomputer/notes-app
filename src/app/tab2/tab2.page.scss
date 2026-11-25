@@ -1,0 +1,23 @@
+.notes-header,
+ion-list,
+.state-message {
+  max-width: 40rem;
+  margin: 1rem auto;
+}
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.state-message {
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+.note-date {
+  font-size: 0.75rem;
+  color: var(--ion-color-medium);
+}

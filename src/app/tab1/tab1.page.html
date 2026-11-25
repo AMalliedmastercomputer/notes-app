@@ -5,40 +5,8 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ion-card [class.important]="important">
-    <ion-card-header>
-      <ion-card-title> {{ noteTitle || 'Nová poznámka' }} </ion-card-title>
-    </ion-card-header>
-
-    <ion-card-content>
-      <ion-input
-        label="Název poznámky"
-        label-placement="stacked"
-        fill="outline"
-        placeholder="Například Nákup"
-        [(ngModel)]="noteTitle"
-      ></ion-input>
-
-      <ion-textarea
-        class="note-text"
-        label="Text poznámky"
-        label-placement="stacked"
-        fill="outline"
-        placeholder="Sem napište text poznámky"
-        [rows]="5"
-        [maxlength]="maxLength"
-        [(ngModel)]="noteText"
-      ></ion-textarea>
-
-      <p class="char-count" [class.limit]="noteText.length >= maxLength">{{ noteText.length }} / {{ maxLength }}</p>
-
-      <ion-toggle [(ngModel)]="important">Důležitá poznámka</ion-toggle>
-
-      <div class="note-actions">
-        <ion-button color="medium" fill="outline" [disabled]="!noteTitle && !noteText && !important" (click)="clear()">
-          Vymazat
-        </ion-button>
-      </div>
-    </ion-card-content>
-  </ion-card>
+  <app-note
+    heading="Nová poznámka"
+    (saved)="onSaved($event)"
+  ></app-note>
 </ion-content>
