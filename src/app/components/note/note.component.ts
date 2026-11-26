@@ -10,7 +10,9 @@ import {
   IonTextarea,
   IonToggle,
 } from '@ionic/angular';
-import { SavedNote } from '../../models/saved-note';
+
+import type { SavedNote } from '../../models/saved-note';
+import { NOTE_TEXT_MAX_LENGTH } from '../../models/saved-note';
 
 @Component({
   selector: 'app-note',
@@ -32,7 +34,7 @@ export class NoteComponent {
   readonly heading = input('Nová poznámka');
   readonly saved = output<SavedNote>();
 
-  readonly maxLength = 200;
+  readonly maxLength = NOTE_TEXT_MAX_LENGTH;
 
   noteTitle = '';
   noteText = '';

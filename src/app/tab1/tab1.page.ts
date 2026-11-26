@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+
 import { NoteComponent } from '../components/note/note.component';
-import { SavedNote } from '../models/saved-note';
+import type { SavedNote } from '../models/saved-note';
 import { NoteService } from '../services/note.service';
 
 @Component({

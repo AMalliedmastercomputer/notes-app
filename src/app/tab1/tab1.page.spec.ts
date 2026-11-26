@@ -1,7 +1,10 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import type { ComponentFixture } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { SavedNote } from '../models/saved-note';
+
+import type { SavedNote } from '../models/saved-note';
 import { NoteService } from '../services/note.service';
+
 import { Tab1Page } from './tab1.page';
 
 describe('Tab1Page', () => {

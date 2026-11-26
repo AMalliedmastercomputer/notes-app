@@ -6,46 +6,38 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
   @if (!noteService.initialized()) {
-    <div class="state-message">
-      <ion-spinner></ion-spinner>
-      <p>Načítám poznámky…</p>
-    </div>
+  <div class="state-message">
+    <ion-spinner></ion-spinner>
+    <p>Načítám poznámky…</p>
+  </div>
   } @else if (noteService.notes().length === 0) {
-    <p class="state-message">Zatím nebyla uložena žádná poznámka.</p>
+  <p class="state-message">Zatím nebyla uložena žádná poznámka.</p>
   } @else {
-    <div class="notes-header">
-      <p>Počet poznámek: {{ noteService.notes().length }}</p>
-      <ion-button color="danger" fill="outline" size="small" (click)="clear()">
-        Smazat vše
-      </ion-button>
-    </div>
+  <div class="notes-header">
+    <p>Počet poznámek: {{ noteService.notes().length }}</p>
+    <ion-button color="danger" fill="outline" size="small" (click)="clear()"> Smazat vše </ion-button>
+  </div>
 
-    <ion-list>
-      @for (note of noteService.notes(); track note.id) {
-        <ion-item>
-          <ion-label class="ion-text-wrap">
-            <h2>{{ note.title }}</h2>
-            @if (note.text) {
-              <p>{{ note.text }}</p>
-            }
-            <p class="note-date">{{ note.createdAt | date: 'd. M. y, HH:mm' }}</p>
-          </ion-label>
+  <ion-list>
+    @for (note of noteService.notes(); track note.id) {
+    <ion-item>
+      <ion-label class="ion-text-wrap">
+        <h2>{{ note.title }}</h2>
+        @if (note.text) {
+        <p>{{ note.text }}</p>
+        }
+        <p class="note-date">{{ note.createdAt | date: 'd. M. y, HH:mm' }}</p>
+      </ion-label>
 
-          @if (note.important) {
-            <ion-badge slot="end" color="warning">Důležitá</ion-badge>
-          }
-
-          <ion-button
-            slot="end"
-            color="danger"
-            fill="clear"
-            aria-label="Odstranit poznámku"
-            (click)="remove(note.id)"
-          >
-            Odstranit
-          </ion-button>
-        </ion-item>
+      @if (note.important) {
+      <ion-badge slot="end" color="warning">Důležitá</ion-badge>
       }
-    </ion-list>
+
+      <ion-button slot="end" color="danger" fill="clear" aria-label="Odstranit poznámku" (click)="remove(note.id)">
+        Odstranit
+      </ion-button>
+    </ion-item>
+    }
+  </ion-list>
   }
 </ion-content>

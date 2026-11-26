@@ -1,6 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
-import { SavedNote } from '../models/saved-note';
+
+import type { SavedNote } from '../models/saved-note';
 
 @Injectable({
   providedIn: 'root',
@@ -27,9 +28,7 @@ export class NoteService {
 
   async remove(id: string): Promise<void> {
     await this.initialize();
-    this.notesState.update((notes) =>
-      notes.filter((note) => note.id !== id),
-    );
+    this.notesState.update((notes) => notes.filter((note) => note.id !== id));
     await this.persist();
   }
 

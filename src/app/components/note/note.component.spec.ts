@@ -1,6 +1,9 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import type { ComponentFixture } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SavedNote } from '../../models/saved-note';
+
+import type { SavedNote } from '../../models/saved-note';
+
 import { NoteComponent } from './note.component';
 
 describe('NoteComponent', () => {
@@ -39,9 +42,7 @@ describe('NoteComponent', () => {
     component.noteText = 'Ahoj';
     fixture.detectChanges();
 
-    const counter = fixture.nativeElement.querySelector(
-      '.char-count',
-    ) as HTMLElement;
+    const counter = fixture.nativeElement.querySelector('.char-count') as HTMLElement;
 
     expect(counter.textContent?.trim()).toBe('4 / 200');
   });

@@ -1,5 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import type { OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   IonBadge,
   IonButton,
@@ -12,6 +13,7 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
+
 import { NoteService } from '../services/note.service';
 
 @Component({

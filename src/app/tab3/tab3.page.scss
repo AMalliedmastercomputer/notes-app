@@ -1,0 +1,45 @@
+.page-content {
+  max-width: 40rem;
+  margin: 1rem auto;
+}
+
+section + section {
+  margin-top: 2rem;
+}
+
+ion-select {
+  margin-top: 1rem;
+}
+
+ion-card {
+  margin: 1rem 0;
+}
+
+ion-card-title {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.quote-text {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.saved-hint {
+  margin: 1rem 0 0;
+  color: var(--ion-color-success);
+  text-align: center;
+}
+
+.state-message {
+  margin: 2rem 0;
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+.error-message {
+  color: var(--ion-color-danger);
+}

@@ -23,29 +23,16 @@
       [(ngModel)]="noteText"
     ></ion-textarea>
 
-    <p class="char-count" [class.limit]="noteText.length >= maxLength">
-      {{ noteText.length }} / {{ maxLength }}
-    </p>
+    <p class="char-count" [class.limit]="noteText.length >= maxLength">{{ noteText.length }} / {{ maxLength }}</p>
 
     <ion-toggle [(ngModel)]="important">Důležitá poznámka</ion-toggle>
 
     <div class="note-actions">
-      <ion-button
-        color="medium"
-        fill="outline"
-        [disabled]="!noteTitle && !noteText && !important"
-        (click)="clear()"
-      >
+      <ion-button color="medium" fill="outline" [disabled]="!noteTitle && !noteText && !important" (click)="clear()">
         Vymazat
       </ion-button>
 
-      <ion-button
-        color="success"
-        [disabled]="!noteTitle.trim()"
-        (click)="save()"
-      >
-        Uložit poznámku
-      </ion-button>
+      <ion-button color="success" [disabled]="!noteTitle.trim()" (click)="save()"> Uložit poznámku </ion-button>
     </div>
   </ion-card-content>
 </ion-card>
